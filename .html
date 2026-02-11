@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffb6c1,#ffd6e7,#ffeef4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.card{
+    background:#fff0f5;
+    padding:30px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(255,105,180,0.4);
+    width:320px;
+}
+
+button{
+    padding:12px 24px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yes{ background:#ff69b4; color:white; font-weight:bold; }
+#no{ background:#ffc0cb; }
+
+.hidden{ display:none; }
+
+img{ width:200px; border-radius:20px; }
+
+h2,h3,p{ color:#d63384; }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="card">
+<h2>Will you be my Valentine? 💌</h2>
+
+<img src="cat.gif">
+
+<br><br>
+
+<button id="yes" onclick="yesClick()">YES 💖</button>
+<button id="no" onclick="noClick()">NO 😭</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="card hidden"></div>
+
+<script>
+let noCount = 0;
+
+function noClick(){
+    noCount++;
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    if(noCount < 5){
+        noBtn.innerText = "NO 😠";
+        yesBtn.style.transform = "scale("+(1 + noCount*0.2)+")";
+    }
+    else if(noCount < 8){
+        noBtn.innerText = "PLEASE STOP 😭";
+    }
+    else if(noCount < 10){
+        noBtn.innerText = "WHY NO 💔";
+    }
+    else{
+        noBtn.innerText = "button broken 💀";
+        noBtn.disabled = true;
+    }
+}
+
+function yesClick(){
+    document.getElementById("page1").classList.add("hidden");
+    const page2 = document.getElementById("page2");
+    page2.classList.remove("hidden");
+
+    // loading screen
+    page2.innerHTML = `
+        <h2>Opening your gift... 💝</h2>
+        <p>please wait...</p>
+    `;
+
+    // after loading show message
+    setTimeout(()=>{
+        page2.innerHTML = `
+            <h2>I LOVE YOU 💗</h2>
+            <p>You make my days brighter.<br>I’m really happy you said yes.</p>
+            <img src="love.gif">
+            <h3>Happy Valentine 🌸</h3>
+        `;
+    },1500);
+}
+</script>
+
+</body>
+</html>
